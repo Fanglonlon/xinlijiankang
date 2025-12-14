@@ -1,0 +1,44 @@
+server:
+  port: 8805
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/mental_health?serverTimezone=GMT%2b8
+    password: 1234
+    username: root
+
+# MyBatis Plus配置
+mybatis-plus:
+  configuration:
+    # 开启驼峰命名转换
+    map-underscore-to-camel-case: true
+    # 开启SQL日志打印
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  # 实体类包路径
+  type-aliases-package: com.example.springboot.entity
+  # Mapper XML文件路径
+  mapper-locations: classpath:mapper/*.xml
+  global-config:
+    db-config:
+      # 主键类型 AUTO为自增
+      id-type: AUTO
+      # 逻辑删除字段
+      logic-delete-field: deleted
+      # 逻辑删除值
+      logic-delete-value: 1
+      # 逻辑未删除值
+      logic-not-delete-value: 0
+
+# DeepSeek API配置
+deepseek:
+  api:
+    key: sk-9d9c0affbab644119a6824a9d6021578
+    url: https://api.deepseek.com/v1/chat/completions
+
+# 日志配置
+logging:
+  level:
+    org.springframework.web: DEBUG
+    com.example.springboot: DEBUG
+    com.example.deepseek02: DEBUG
